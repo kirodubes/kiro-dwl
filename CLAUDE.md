@@ -42,6 +42,6 @@ Erik (a chadwm patcher) resolves this on first build — it's the dwl bargain, n
 - **To rebind you recompile** — document loudly; `keybindings.txt` must track `config.h`.
 
 ## Build / delivery
-- `../KIROTUX-PKG-BUILD/kiro-dwl/build.sh` (chroot build → `~/EDU/nemesis_repo/`). The recipe clones
+- `~/KIRO-PKG-BUILD-APPS/kiro-dwl/build.sh` (chroot build → `~/EDU/nemesis_repo/`). The recipe clones
   dwl + dwlb, patches, compiles. After editing `config.h`/configs here: rebuild the package, then the
-  ISO. See [../CLAUDE.md](../CLAUDE.md) for the full KIROTUX delivery architecture.
+  ISO. See [KIROTUX/CLAUDE.md](../../KIROTUX/CLAUDE.md) for the full KIROTUX delivery architecture.
