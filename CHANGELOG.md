@@ -3,6 +3,29 @@
 All notable changes to **kiro-dwl** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.08
+
+### What Changed
+- **Config folder created at login** when it is missing (a desktop installed after the user was made never got it from skel), through kiro-seed-config from kiro-system-files.
+- Keys from ohmychadwm: key sheet, files, browser, editor, spotify, volume control, AI agent, fine volume, mic mute; Ctrl+Alt+T opens a terminal.
+- Keyboard follows the layout picked in the installer; workspace keys work on Belgian AZERTY.
+- Bar shows volume, battery and clock icons.
+- Super+Ctrl+L opens the lock-screen wallpaper picker; pavucontrol tiles; brightness keys limited to the backlight.
+- Session shown as "Kiro Dwl".
+
+### Technical Details
+- Promoted from the testing twin kiro-dwl-nemesis (7443340): its tested files copied in, not merged, so the twin's docs and package name stay there.
+- Tested on the twin on picard and riker (logins as new and existing users, break test, ATT install test 2026-12-08).
+
+### Files Modified
+- `.codespellrc`
+- `bin/kiro-dwl-session`
+- `config.h`
+- `etc/skel/.config/dwl/config.h`
+- `etc/skel/.config/dwl/keybindings.txt`
+- `etc/skel/.config/dwl/status.sh`
+- `usr/share/wayland-sessions/dwl.desktop`
+
 ## 2026.10.10
 
 ### What Changed

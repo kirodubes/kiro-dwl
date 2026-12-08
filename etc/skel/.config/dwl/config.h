@@ -38,7 +38,6 @@ static int log_level = WLR_ERROR;
 
 static const Rule rules[] = {
 	/* app_id                 title   tags mask   isfloating   monitor */
-	{ "pavucontrol",          NULL,   0,          1,           -1 },
 	{ "blueman-manager",      NULL,   0,          1,           -1 },
 	{ "nm-connection-editor", NULL,   0,          1,           -1 },
 	{ "mpv",                  NULL,   0,          1,           -1 },
@@ -58,10 +57,12 @@ static const MonitorRule monrules[] = {
 	{ NULL,   0.55f, 1,      1,    &layouts[0], WL_OUTPUT_TRANSFORM_NORMAL, -1, -1 },
 };
 
-/* keyboard — US + Belgian (US default; matches the rest of the Kiro line), Caps = Compose */
+/* keyboard — left empty on purpose: libxkbcommon then reads XKB_DEFAULT_LAYOUT / _VARIANT / _OPTIONS, which
+ * kiro-dwl-session exports from the layout picked in the installer (/etc/vconsole.conf), else US + Belgian with
+ * Alt+Shift to switch and Caps = Compose. Set a layout here (and rebuild) to override that. */
 static const struct xkb_rule_names xkb_rules = {
-	.layout = "us,be",
-	.options = "grp:alt_shift_toggle,compose:caps",
+	.layout = NULL,
+	.options = NULL,
 };
 
 static const int repeat_rate  = 40;
@@ -173,6 +174,14 @@ static const Key keys[] = {
 	{ MODKEY,                       XKB_KEY_x,          spawn,            SHCMD("archlinux-logout") },
 	{ MODKEY|WLR_MODIFIER_SHIFT,    XKB_KEY_x,          spawn,            SHCMD("kiro-powermenu") },
 	{ MODKEY|WLR_MODIFIER_CTRL,     XKB_KEY_s,          spawn,            SHCMD("kiro-keybindings") },
+	/* Keys from ohmychadwm (2026-12-03, twin first). Added only where free: super+K (focusstack),
+	 * super+shift+F and super+shift+M (layouts) stay. Shifted letters are upper-case keysyms.
+	 * super+ctrl+L opens the lock-screen wallpaper picker, never locks (Erik, 2026-12-05). */
+	{ MODKEY|WLR_MODIFIER_CTRL,       XKB_KEY_l,          spawn,            SHCMD("archlinux-betterlockscreen") },
+	{ MODKEY|WLR_MODIFIER_CTRL,       XKB_KEY_a,          spawn,            SHCMD("pavucontrol") },
+	{ MODKEY|WLR_MODIFIER_CTRL|WLR_MODIFIER_SHIFT,XKB_KEY_A,          spawn,            SHCMD("alacritty -e claude") },
+	{ MODKEY|WLR_MODIFIER_SHIFT,      XKB_KEY_B,          spawn,            SHCMD("firefox") },
+	{ MODKEY|WLR_MODIFIER_SHIFT,      XKB_KEY_N,          spawn,            SHCMD("code") },
 	{ WLR_MODIFIER_CTRL|WLR_MODIFIER_ALT, XKB_KEY_k,    spawn,            SHCMD("archlinux-logout") },
 	{ WLR_MODIFIER_CTRL|WLR_MODIFIER_ALT, XKB_KEY_l,    spawn,            SHCMD("archlinux-logout --settings") },
 	{ WLR_MODIFIER_CTRL|WLR_MODIFIER_ALT, XKB_KEY_r,    spawn,            SHCMD("archlinux-betterlockscreen") },
@@ -187,11 +196,14 @@ static const Key keys[] = {
 	{ 0, XKB_KEY_XF86AudioRaiseVolume,  spawn, SHCMD("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+") },
 	{ 0, XKB_KEY_XF86AudioLowerVolume,  spawn, SHCMD("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-") },
 	{ 0, XKB_KEY_XF86AudioMute,         spawn, SHCMD("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle") },
+	{ 0, XKB_KEY_XF86AudioMicMute,      spawn, SHCMD("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle") },
+	{ WLR_MODIFIER_ALT, XKB_KEY_XF86AudioRaiseVolume, spawn, SHCMD("wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%+") },
+	{ WLR_MODIFIER_ALT, XKB_KEY_XF86AudioLowerVolume, spawn, SHCMD("wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-") },
 	{ 0, XKB_KEY_XF86AudioPlay,         spawn, SHCMD("playerctl play-pause") },
 	{ 0, XKB_KEY_XF86AudioNext,         spawn, SHCMD("playerctl next") },
 	{ 0, XKB_KEY_XF86AudioPrev,         spawn, SHCMD("playerctl previous") },
-	{ 0, XKB_KEY_XF86MonBrightnessUp,   spawn, SHCMD("brightnessctl set 5%+") },
-	{ 0, XKB_KEY_XF86MonBrightnessDown, spawn, SHCMD("brightnessctl set 5%-") },
+	{ 0, XKB_KEY_XF86MonBrightnessUp,   spawn, SHCMD("brightnessctl -c backlight set 5%+") },
+	{ 0, XKB_KEY_XF86MonBrightnessDown, spawn, SHCMD("brightnessctl -c backlight set 5%-") },
 
 	/* ── Wallpaper (Variety) — ohmychadwm's binding scheme, ported. No recolor combos here:
 	   this edition keeps static Tokyo Night colours (no pywal), so there's nothing to recolor. ── */
@@ -221,6 +233,19 @@ static const Key keys[] = {
 	TAGKEYS(          XKB_KEY_7, XKB_KEY_ampersand,                     6),
 	TAGKEYS(          XKB_KEY_8, XKB_KEY_asterisk,                      7),
 	TAGKEYS(          XKB_KEY_9, XKB_KEY_parenleft,                     8),
+	/* Belgian AZERTY: the unshifted digit keys give & é " ' ( § è ! ç, Shift gives the digit. dwl compares the
+	 * full modifier set (Shift included), so these never clash with the QWERTY entries above. */
+	TAGKEYS(          XKB_KEY_ampersand,   XKB_KEY_1,                         0),
+	TAGKEYS(          XKB_KEY_eacute,      XKB_KEY_2,                         1),
+	TAGKEYS(          XKB_KEY_quotedbl,    XKB_KEY_3,                         2),
+	TAGKEYS(          XKB_KEY_apostrophe,  XKB_KEY_4,                         3),
+	TAGKEYS(          XKB_KEY_parenleft,   XKB_KEY_5,                         4),
+	TAGKEYS(          XKB_KEY_section,     XKB_KEY_6,                         5),
+	TAGKEYS(          XKB_KEY_egrave,      XKB_KEY_7,                         6),
+	TAGKEYS(          XKB_KEY_exclam,      XKB_KEY_8,                         7),
+	TAGKEYS(          XKB_KEY_ccedilla,    XKB_KEY_9,                         8),
+	{ MODKEY,                    XKB_KEY_agrave,      view,             {.ui = ~0} },
+	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_0,           tag,              {.ui = ~0} },
 
 	/* ── VT switching (do not remove) ── */
 #define CHVT(n) { WLR_MODIFIER_CTRL|WLR_MODIFIER_ALT,XKB_KEY_XF86Switch_VT_##n, chvt, {.ui = (n)} }
