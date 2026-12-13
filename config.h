@@ -104,19 +104,19 @@ static const Key keys[] = {
 	{ MODKEY,                       XKB_KEY_j,          focusstack,       {.i = +1} },
 	{ MODKEY,                       XKB_KEY_k,          focusstack,       {.i = -1} },
 	{ MODKEY,                       XKB_KEY_i,          incnmaster,       {.i = +1} },
-	{ MODKEY|WLR_MODIFIER_SHIFT,    XKB_KEY_i,          incnmaster,       {.i = -1} },
+	{ MODKEY|WLR_MODIFIER_SHIFT,    XKB_KEY_I,          incnmaster,       {.i = -1} },
 	{ MODKEY,                       XKB_KEY_h,          setmfact,         {.f = -0.05f} },
 	{ MODKEY,                       XKB_KEY_l,          setmfact,         {.f = +0.05f} },
 	{ MODKEY|WLR_MODIFIER_CTRL,     XKB_KEY_Return,     zoom,             {0} },
 	{ MODKEY,                       XKB_KEY_Tab,        view,             {0} },
-	{ MODKEY|WLR_MODIFIER_SHIFT,    XKB_KEY_t,          setlayout,        {.v = &layouts[0]} },
-	{ MODKEY|WLR_MODIFIER_SHIFT,    XKB_KEY_f,          setlayout,        {.v = &layouts[1]} },
-	{ MODKEY|WLR_MODIFIER_SHIFT,    XKB_KEY_m,          setlayout,        {.v = &layouts[2]} },
+	{ MODKEY|WLR_MODIFIER_SHIFT,    XKB_KEY_T,          setlayout,        {.v = &layouts[0]} },
+	{ MODKEY|WLR_MODIFIER_SHIFT,    XKB_KEY_F,          setlayout,        {.v = &layouts[1]} },
+	{ MODKEY|WLR_MODIFIER_SHIFT,    XKB_KEY_M,          setlayout,        {.v = &layouts[2]} },
 	{ MODKEY|WLR_MODIFIER_SHIFT,    XKB_KEY_space,      togglefloating,   {0} },
 	{ MODKEY,                       XKB_KEY_f,          togglefullscreen, {0} },
 
 	/* ── Gaps (vanitygaps) ── */
-	{ MODKEY|WLR_MODIFIER_SHIFT,    XKB_KEY_g,          togglegaps,       {0} },
+	{ MODKEY|WLR_MODIFIER_SHIFT,    XKB_KEY_G,          togglegaps,       {0} },
 	{ MODKEY|WLR_MODIFIER_CTRL,     XKB_KEY_g,          defaultgaps,      {0} },
 	{ MODKEY,                       XKB_KEY_equal,      incgaps,          {.i = +1} },
 	{ MODKEY,                       XKB_KEY_minus,      incgaps,          {.i = -1} },
@@ -170,9 +170,9 @@ static const Key keys[] = {
 
 	/* ── Window / session ── */
 	{ MODKEY,                       XKB_KEY_q,          killclient,       {0} },
-	{ MODKEY|WLR_MODIFIER_SHIFT,    XKB_KEY_q,          killclient,       {0} },
+	{ MODKEY|WLR_MODIFIER_SHIFT,    XKB_KEY_Q,          killclient,       {0} },
 	{ MODKEY,                       XKB_KEY_x,          spawn,            SHCMD("archlinux-logout") },
-	{ MODKEY|WLR_MODIFIER_SHIFT,    XKB_KEY_x,          spawn,            SHCMD("kiro-powermenu") },
+	{ MODKEY|WLR_MODIFIER_SHIFT,    XKB_KEY_X,          spawn,            SHCMD("kiro-powermenu") },
 	{ MODKEY|WLR_MODIFIER_CTRL,     XKB_KEY_s,          spawn,            SHCMD("kiro-keybindings") },
 	/* Keys from ohmychadwm (2026-12-03, twin first). Added only where free: super+K (focusstack),
 	 * super+shift+F and super+shift+M (layouts) stay. Shifted letters are upper-case keysyms.

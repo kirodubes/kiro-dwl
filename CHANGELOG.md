@@ -3,6 +3,25 @@
 All notable changes to **kiro-dwl** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.13
+
+### What Changed
+- **Seven Super + Shift keys now work:** fewer master windows (Super + Shift + I), the tile, floating and monocle
+  layouts (Super + Shift + T, F, M), toggle gaps (Super + Shift + G), close window (Super + Shift + Q) and the power
+  menu (Super + Shift + X). Before, they did nothing and the letter was typed into the window instead.
+- Tested first in kiro-dwl-nemesis 26.12-10 on a pure-Arch VM with real key presses (virsh send-key, us layout):
+  all seven failed on kiro-dwl 26.12-03 and all seven work on the twin.
+
+### Technical Details
+- dwl matches the keysym with Shift already applied: Super + Shift + G sends `XKB_KEY_G`, so a bind on `XKB_KEY_g`
+  with `WLR_MODIFIER_SHIFT` never fires. The seven binds now use upper-case keysyms, like the newer B, N and A binds.
+  `keybindings.txt` already listed them in upper case.
+
+### Files Modified
+- config.h
+- etc/skel/.config/dwl/config.h
+- CHANGELOG.md
+
 ## 2026.12.08
 
 ### What Changed
