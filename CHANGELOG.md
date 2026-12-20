@@ -3,6 +3,17 @@
 All notable changes to **kiro-dwl** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.20
+
+### What Changed
+- **Super+Ctrl+Shift+G opens the Gaming Tweak Tool.** The key runs `gaming-tweak-tool`; when the paid Premium is installed the same command opens Premium. It sits next to Super+Ctrl+S (kiro-keybindings) and is listed in the keybindings cheatsheet.
+
+### Technical Details
+- A spawn entry `MODKEY|WLR_MODIFIER_CTRL|WLR_MODIFIER_SHIFT, XKB_KEY_G` (upper-case keysym for the shifted letter) next to the `kiro-keybindings` entry, in both copies of config.h. Cheatsheet line: `super + ctrl + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)`.
+
+### Files Modified
+- `config.h`, `etc/skel/.config/dwl/config.h`, `etc/skel/.config/dwl/keybindings.txt`
+
 ## 2026.12.13
 
 ### What Changed

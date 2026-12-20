@@ -174,6 +174,7 @@ static const Key keys[] = {
 	{ MODKEY,                       XKB_KEY_x,          spawn,            SHCMD("archlinux-logout") },
 	{ MODKEY|WLR_MODIFIER_SHIFT,    XKB_KEY_X,          spawn,            SHCMD("kiro-powermenu") },
 	{ MODKEY|WLR_MODIFIER_CTRL,     XKB_KEY_s,          spawn,            SHCMD("kiro-keybindings") },
+	{ MODKEY|WLR_MODIFIER_CTRL|WLR_MODIFIER_SHIFT,XKB_KEY_G,          spawn,            SHCMD("gaming-tweak-tool") },
 	/* Keys from ohmychadwm (2026-12-03, twin first). Added only where free: super+K (focusstack),
 	 * super+shift+F and super+shift+M (layouts) stay. Shifted letters are upper-case keysyms.
 	 * super+ctrl+L opens the lock-screen wallpaper picker, never locks (Erik, 2026-12-05). */
