@@ -110,7 +110,7 @@
   alt + F                 Favorite wallpaper
   alt + Up                Pause wallpaper
   alt + Down              Resume wallpaper
-  alt + W                 Wallpaper selector
+  super + ctrl + Space    Wallpaper selector
 
 ── 7. Screenshots ─────────────────────────────────────────────────────────────
   Print                   Screenshot region  -> ~/Pictures/Screenshots + clipboard

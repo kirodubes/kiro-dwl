@@ -216,7 +216,7 @@ static const Key keys[] = {
 	{ WLR_MODIFIER_ALT, XKB_KEY_f,     spawn, SHCMD("variety --favorite") },
 	{ WLR_MODIFIER_ALT, XKB_KEY_Up,    spawn, SHCMD("variety --pause") },
 	{ WLR_MODIFIER_ALT, XKB_KEY_Down,  spawn, SHCMD("variety --resume") },
-	{ WLR_MODIFIER_ALT, XKB_KEY_w,     spawn, SHCMD("variety --selector") },
+	{ MODKEY|WLR_MODIFIER_CTRL, XKB_KEY_space, spawn, SHCMD("variety --selector") },
 
 	/* ── Screenshots ── */
 	{ 0,      XKB_KEY_Print,            spawn, SHCMD("kiro-screenshot region") },

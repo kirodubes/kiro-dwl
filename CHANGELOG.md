@@ -3,6 +3,19 @@
 All notable changes to **kiro-dwl** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.21
+
+### What Changed
+- **Super+Ctrl+Space opens the Variety wallpaper selector**, the same key as on ohmychadwm, every X11 TWM
+  and the full desktops (Erik: "should be on all wayland"). Alt+W no longer opens it: Super+Ctrl+Space is the
+  only selector key now. Ctrl+Alt+W (fastfetch-tweak-tool) is unchanged.
+- `MODKEY|WLR_MODIFIER_CTRL, XKB_KEY_space` in both config.h copies; needs the package rebuild (compiled in).
+
+### Files Modified
+- `config.h`
+- `etc/skel/.config/dwl/config.h`
+- `etc/skel/.config/dwl/keybindings.txt`
+
 ## 2026.12.20
 
 ### What Changed
